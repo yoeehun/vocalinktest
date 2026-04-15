@@ -16,12 +16,10 @@ class SpecializationSerializer(serializers.ModelSerializer):
         fields = ['id', 'label']
 
 class UserSerializer(serializers.ModelSerializer):
-    # initials is a property in the model, we keep it for the avatar in the UI
     initials = serializers.ReadOnlyField() 
 
     class Meta:
         model = User
-        # Removed: organization, bio, and display_name
         fields = ['id', 'username', 'email', 'password', 'initials']
         extra_kwargs = {
             'password': {'write_only': True}
@@ -46,7 +44,6 @@ class CardSerializer(serializers.ModelSerializer):
         fields = ['id', 'board', 'phrase', 'icon_url', 'order', 'created_at']
 
 class BoardSerializer(serializers.ModelSerializer):
-    # This nesting allows Mobile to get Cards inside the Board response
     cards = CardSerializer(many=True, read_only=True)
 
     class Meta:
